@@ -52,7 +52,7 @@ The `Jenkinsfile` is already in the repository root. GitHub Actions is not used;
 
 ## Step 3 — Provision AWS with Terraform
 
-Prerequisites: AWS account, AWS CLI configured (`aws configure`), Terraform installed, and an existing EC2 key pair in `us-east-1`.
+Prerequisites: AWS account, AWS CLI configured (`aws configure`), Terraform installed, and an existing EC2 key pair in `ap-southeast-2`.
 
 1. Copy `infra/terraform/terraform.tfvars.example` to `terraform.tfvars`.
 2. Set `admin_cidr` to your current public IPv4 followed by `/32`, and set your EC2 key pair name.

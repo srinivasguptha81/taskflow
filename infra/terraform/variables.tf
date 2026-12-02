@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region for the TaskFlow server"
   type        = string
-  default     = "us-east-1"
+  default     = "ap-southeast-2"
 }
 variable "instance_type" {
   description = "4 GiB baseline for Jenkins plus the application and monitoring stack; check current AWS pricing"
