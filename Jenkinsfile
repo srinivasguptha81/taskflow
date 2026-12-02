@@ -1,0 +1,68 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        COMPOSE_FILE = "${WORKSPACE}/docker-compose.yml"
+        DEPLOY_ENV_FILE = "/home/ubuntu/taskflow/.env"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Test Backend') {
+            steps {
+                sh '''
+                    python3 -m venv .venv
+                    . .venv/bin/activate
+                    pip install --upgrade pip
+                    pip install -r backend/requirements.txt
+                    cd backend
+                    DATABASE_URL=sqlite:///./jenkins_test.db SECRET_KEY=jenkins-test-secret ../.venv/bin/pytest -v
+                '''
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                sh '''
+                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" build backend frontend
+                '''
+            }
+        }
+
+        stage('Security Scan') {
+            steps {
+                sh '''
+                    trivy image --exit-code 0 --severity HIGH,CRITICAL taskflow-backend:latest
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" up -d
+                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" ps
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'TaskFlow pipeline completed successfully.'
+        }
+        failure {
+            echo 'Pipeline failed. Check the stage logs before retrying.'
+        }
+    }
+}
