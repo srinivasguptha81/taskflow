@@ -6,7 +6,7 @@ variable "aws_region" {
 variable "instance_type" {
   description = "4 GiB baseline for Jenkins plus the application and monitoring stack; check current AWS pricing"
   type        = string
-  default     = "t3.medium"
+  default     = "t3.micro"
 }
 variable "admin_cidr" {
   description = "Your public IPv4 CIDR for SSH, e.g. 203.0.113.10/32. Do not use 0.0.0.0/0."
