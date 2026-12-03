@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         COMPOSE_FILE = "${WORKSPACE}/docker-compose.yml"
-        DEPLOY_ENV_FILE = "/home/ubuntu/taskflow/.env"
+        DEPLOY_ENV_FILE = "/etc/taskflow/.env"
     }
 
     stages {
