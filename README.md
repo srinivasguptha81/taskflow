@@ -12,7 +12,7 @@ A focused cloud-native task management application demonstrating AWS EC2, Terraf
 - Jenkins runs backend tests, builds Docker images, scans the backend image with Trivy, and deploys using Docker Compose
 - Prometheus application + host metrics and Grafana dashboard
 
-## Step 1 — Run locally first
+## Step 1 — Run first
 
 Install Docker Desktop and start it. In PowerShell, open the project root:
 
