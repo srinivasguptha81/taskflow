@@ -54,8 +54,8 @@ The `Jenkinsfile` is already in the repository root. GitHub Actions is not used;
 
 Prerequisites: AWS account, AWS CLI configured (`aws configure`), Terraform installed, and an existing EC2 key pair in `ap-southeast-2`.
 
-1. Copy `infra/terraform/terraform.tfvars.example` to `terraform.tfvars`.
-2. Set `admin_cidr` to your current public IPv4 followed by `/32`, and set your EC2 key pair name.
+1. Copy `infra/terraform/terraform.tfvars.example` to `infra/terraform/terraform.tfvars`.
+2. Set `admin_cidr` to your current public IPv4 followed by `/32`, and set your EC2 key pair name. : (Invoke-RestMethod https://api.ipify.org)
 3. Run:
 
 ```powershell
@@ -85,7 +85,7 @@ The default instance type is `t3.medium` and the root disk is 20 GB because Jenk
 ```bash
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
-
+ : docker exec taskflow-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 3. Paste it into the Jenkins unlock page.
 4. Choose **Install suggested plugins** and create a Jenkins administrator account.
 5. If the GitHub integration plugin is missing, install **GitHub** from Manage Jenkins → Plugins.

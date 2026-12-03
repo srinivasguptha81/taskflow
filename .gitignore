@@ -13,7 +13,8 @@ Thumbs.db
 .terraform/
 *.tfstate
 *.tfstate.*
-infra/terraform/terraform.tfvars
+terraform.tfvars
+*.tfvars.local
 *.pem
 
 # Test artifacts

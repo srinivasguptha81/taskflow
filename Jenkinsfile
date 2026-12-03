@@ -7,8 +7,9 @@ pipeline {
     }
 
     environment {
-        COMPOSE_FILE = "${WORKSPACE}/docker-compose.yml"
         DEPLOY_ENV_FILE = "/etc/taskflow/.env"
+        COMPOSE_FILE = "${WORKSPACE}/docker-compose.yml"
+        APP_SERVICES = "db backend frontend prometheus node-exporter grafana"
     }
 
     stages {
@@ -18,7 +19,6 @@ pipeline {
             }
         }
 
-        
         stage('Test Backend') {
             steps {
                 sh '''
@@ -35,11 +35,12 @@ pipeline {
             }
         }
 
-
         stage('Build Docker Images') {
             steps {
                 sh '''
-                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" build backend frontend
+                    docker compose -p taskflow \
+                    --env-file "$DEPLOY_ENV_FILE" \
+                    -f "$COMPOSE_FILE" build backend frontend
                 '''
             }
         }
@@ -47,7 +48,9 @@ pipeline {
         stage('Security Scan') {
             steps {
                 sh '''
-                    trivy image --exit-code 0 --severity HIGH,CRITICAL taskflow-backend:latest
+                    trivy image --exit-code 0 \
+                    --severity HIGH,CRITICAL \
+                    taskflow-backend:latest
                 '''
             }
         }
@@ -55,8 +58,15 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" up -d
-                    docker compose --env-file "$DEPLOY_ENV_FILE" -f "$COMPOSE_FILE" ps
+                    docker compose -p taskflow \
+                    --env-file "$DEPLOY_ENV_FILE" \
+                    -f "$COMPOSE_FILE" \
+                    up -d $APP_SERVICES
+
+                    docker compose -p taskflow \
+                    --env-file "$DEPLOY_ENV_FILE" \
+                    -f "$COMPOSE_FILE" \
+                    ps $APP_SERVICES
                 '''
             }
         }
@@ -66,6 +76,7 @@ pipeline {
         success {
             echo 'TaskFlow pipeline completed successfully.'
         }
+
         failure {
             echo 'Pipeline failed. Check the stage logs before retrying.'
         }
