@@ -1,6 +1,6 @@
 # TaskFlow — INT378 Cloud & DevOps Project
 
-A focused cloud-native task management application demonstrating AWS EC2, Terraform, Docker Compose, Jenkins CI/CD, basic DevSecOps, Prometheus, and Grafana.
+A focused cloud-native task management application demonstrating AWS EC2, Terraform, Docker Compose, Jenkins CI/CD, basic DevSecOps, Prometheus, and Grafana
 
 ## Included
 - React + Vite frontend, served by Nginx
