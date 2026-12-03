@@ -34,7 +34,7 @@ resource "aws_security_group" "taskflow" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.admin_cidr]
+    cidr_blocks = concat([var.admin_cidr], var.extra_admin_cidrs)
   }
   egress {
     from_port   = 0
