@@ -22,9 +22,8 @@ pipeline {
         stage('Test Backend') {
             steps {
                 sh '''
-                    python3 -m venv .venv
+                    [ -d .venv ] || python3 -m venv .venv
                     . .venv/bin/activate
-                    pip install --upgrade pip
                     pip install -r backend/requirements.txt
                     cd backend
                     export PYTHONPATH="$WORKSPACE/backend"
@@ -40,7 +39,11 @@ pipeline {
                 sh '''
                     docker compose -p taskflow \
                     --env-file "$DEPLOY_ENV_FILE" \
-                    -f "$COMPOSE_FILE" build backend frontend
+                    -f "$COMPOSE_FILE" build backend
+
+                    docker compose -p taskflow \
+                    --env-file "$DEPLOY_ENV_FILE" \
+                    -f "$COMPOSE_FILE" build frontend
                 '''
             }
         }
