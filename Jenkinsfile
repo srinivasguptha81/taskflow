@@ -18,6 +18,7 @@ pipeline {
             }
         }
 
+        
         stage('Test Backend') {
             steps {
                 sh '''
@@ -26,10 +27,14 @@ pipeline {
                     pip install --upgrade pip
                     pip install -r backend/requirements.txt
                     cd backend
-                    DATABASE_URL=sqlite:///./jenkins_test.db SECRET_KEY=jenkins-test-secret ../.venv/bin/pytest -v
+                    export PYTHONPATH="$WORKSPACE/backend"
+                    export DATABASE_URL="sqlite:///./jenkins_test.db"
+                    export SECRET_KEY="jenkins-test-secret"
+                    ../.venv/bin/python -m pytest -v
                 '''
             }
         }
+
 
         stage('Build Docker Images') {
             steps {
